@@ -8,3 +8,4 @@
 - `day0/function_practice.py`：函数练习
 - `day0/check_score.py`：成绩等级函数
 - `day0/student.py`：列表、字典与循环练习
+- `day0/score_recorder.py`：写入、读回、处理文件不存在练习
