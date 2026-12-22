@@ -19,3 +19,5 @@
 - 测试计划与风险。
 - HTTP 基础 + 用 Postman 发第一个 GET。
 - SQL：SELECT / WHERE / ORDER BY / LIMIT，5 题；确认 MySQL 环境。
+
+> 12/22 晚已提前开始 Day 2：先完成了测试计划 v1，其余进度见 [Day 2 日志](../day02/README.md)。

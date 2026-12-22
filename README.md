@@ -19,3 +19,7 @@
 - [登录 / 搜索测试用例（29 条）](testing/day01/test-cases.xlsx)
 - [测试学习笔记（含测试类型对比）](testing/day01/testing-notes.docx)
 - [当日学习日志](testing/day01/README.md)
+
+### Day 2（12/23 计划，12/22 晚提前开始）
+- [登录 / 搜索测试计划 v1](testing/day02/test-plan-v1.docx)
+- [当天进度日志（进行中）](testing/day02/README.md)
