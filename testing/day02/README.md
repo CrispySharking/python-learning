@@ -1,19 +1,21 @@
-# 软件测试 Day 2｜12/22 晚提前开始（原 12/23 计划）
+# 软件测试 Day 2｜HTTP + Postman + SQL 基础
 
-## 目前完成
+> 计划日期：12/23；实际分次完成，12/25 前收口。
 
-- 完成《登录 / 搜索测试计划 v1》：测试对象、范围、环境、准入 / 准出条件、风险与应对、交付物。
-- 明确了本轮范围：输入校验、登录成功 / 失败、账号锁定、搜索分页、空结果、空格与特殊字符、网络异常；不覆盖大小写、重复提交、密码显示 / 隐藏、搜索历史、排序 / 筛选。
-- 检查了本地环境：MySQL80 服务正在运行，Workbench 和命令行客户端已安装，连接尚待实际登录确认。
-- Postman 官方下载页已打开，正在下载，尚未完成安装和第一个 GET。
+## 已完成
 
-## 今日修正与注意
+- **[测试计划 v1](test-plan-v1.docx)**：写清测试对象、范围、环境、准入 / 准出条件、风险与应对、交付物；补入实际 URL、测试数据和更具体的风险应对。
+- **HTTP 基础 + Postman 第一个 GET**：请求 `GET https://jsonplaceholder.typicode.com/posts/1`，返回 `200 OK`、`id: 1`、响应体 JSON、`Content-Type: application/json; charset=utf-8`。详见 [HTTP / Postman 学习笔记](http-postman-notes.docx)。
+- **MySQL 连接确认**：Workbench 连接成功，`SELECT VERSION()` 返回 **8.4.13**。
+- **SQL 基础 5 题**：SELECT / WHERE / ORDER BY / LIMIT。[建表与题目](sql_practice.sql)、[答案](sql_practice_answer.sql)。第 3 题漏写 `WHERE department = '测试部'`，修正后只返回张伟、王强、刘洋 3 行。
+- **SQL 学习笔记**：[SQL 语句学习笔记](sql-notes.docx)。
 
-- 测试环境、测试数据要写具体：预置关键词 `分页09`、`分页10`、`分页11`、`分页25`、`无结果2026` 等，账号 `testuser001`～`testuser016`。
-- 风险应对要可执行：提示文案和锁定规则先向需求方确认；搜索数据用专属预置关键词并核对命中数；断网场景单独执行并记录。
+## 关键修正
 
-## 尚未完成（明天继续）
+- 测试环境、测试数据写具体：预置关键词 `分页09`、`分页10`、`分页11`、`分页25`、`无结果2026` 等，账号 `testuser001`～`testuser016`。
+- 搜索分页用专属预置关键词；提示文案和锁定规则作为待确认假设；断网场景单独执行并记录。
+- SQL 过滤条件必须和业务需求一致，不能漏掉 `WHERE`；写完要运行验证结果行。
 
-- HTTP 基础。
-- 安装 Postman，发送第一个 GET，并记录状态码、响应体和 `Content-Type`。
-- SQL：SELECT / WHERE / ORDER BY / LIMIT，5 题；确认 MySQL 连接可用。
+## 下一步
+
+- Day 3：SQL 聚合 / GROUP BY / HAVING、Postman Collection、真实缺陷记录。

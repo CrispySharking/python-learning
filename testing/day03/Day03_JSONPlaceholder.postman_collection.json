@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "a984d79b-890d-43cb-9568-89d18f415234",
+    "name": "Day03_JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01-查询帖子",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+              "const p = pm.response.json();",
+              "pm.test(\"id 为 1\", () => pm.expect(p.id).to.eql(1));",
+              "pm.test(\"title 非空\", () => pm.expect(p.title.length).to.be.above(0));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/{{postId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "02-按用户查帖子",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const list = pm.response.json();",
+              "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"返回非空数组\", () => {",
+              "  pm.expect(list).to.be.an(\"array\");",
+              "  pm.expect(list.length).to.be.above(0);",
+              "});",
+              "const uid = Number(pm.environment.get(\"userId\"));",
+              "pm.test(\"userId 全部匹配\", () =>",
+              "  list.forEach(item => pm.expect(item.userId).to.eql(uid))",
+              ");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts?userId={{userId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "03-查询评论",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const list = pm.response.json();",
+              "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"返回非空评论数组\", () => {",
+              "  pm.expect(list).to.be.an(\"array\");",
+              "  pm.expect(list.length).to.be.above(0);",
+              "});",
+              "const pid = Number(pm.environment.get(\"postId\"));",
+              "pm.test(\"postId 全部匹配\", () =>",
+              "  list.forEach(item => pm.expect(item.postId).to.eql(pid))",
+              ");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/{{postId}}/comments"
+      },
+      "response": []
+    },
+    {
+      "name": "04-创建帖子",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"状态码 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"title 正确\", () => pm.expect(r.title).to.eql(\"Postman Day3 练习\"));",
+              "pm.test(\"body 正确\", () => pm.expect(r.body).to.eql(\"创建帖子\"));",
+              "pm.test(\"userId 正确\", () =>",
+              "  pm.expect(r.userId).to.eql(Number(pm.environment.get(\"userId\")))",
+              ");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Day3 练习\",\n  \"body\": \"创建帖子\",\n  \"userId\": {{userId}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05-查询不存在的帖子",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码 404\", () => pm.response.to.have.status(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/999999"
+      },
+      "response": []
+    }
+  ]
+}
